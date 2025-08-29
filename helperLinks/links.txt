@@ -1,0 +1,4 @@
+storyset.com : It is used for getting various pictures
+npm i lucide-react : this package is used for getting various icons
+
+https://flagcdn.com/24x18/${countryCode}.png : It is used for getting flag for corresponding language 
