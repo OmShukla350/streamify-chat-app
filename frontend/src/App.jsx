@@ -33,6 +33,10 @@ const App = () => {
 
   // const {theme} = useThemeStore();
   const {isLoading, authUser} = useAuthUser();
+  console.log("isLoading:", isLoading);
+console.log("authUser:", authUser);
+console.log("isAuthenticated:", Boolean(authUser));
+console.log("isOnboarded:", authUser?.isOnboarded);
 
   const isAuthenticated = Boolean(authUser);
   const isOnboarded = Boolean(authUser?.isOnboarded);

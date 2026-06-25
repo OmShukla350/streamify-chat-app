@@ -10,17 +10,17 @@ import { CameraIcon } from "lucide-react";
 
 const OnboardingPage = () => {
 
-    const { authUser } = useAuthUser();
+  const { authUser } = useAuthUser();
   const queryClient = useQueryClient();
 
   const [formState, setFormState] = useState({
-    fullName: authUser?.fullName || "",
-    bio: authUser?.bio || "",
-    nativeLanguage: authUser?.nativeLanguage || "",
-    learningLanguage: authUser?.learningLanguage || "",
-    location: authUser?.location || "",
-    profilePic: authUser?.profilePic || "",
-  });
+  fullName: authUser?.fullName || "",
+  bio: authUser?.bio || "",
+  nativeLanguage: authUser?.nativeLanguage || "",
+  learningLanguage: authUser?.learningLanguage || "",
+  location: authUser?.location || "",
+  profilePicture: authUser?.profilePicture || "",
+});
 
     const { mutate: onboardingMutation, isPending } = useMutation({
     mutationFn: completeOnboarding,
@@ -40,13 +40,22 @@ const OnboardingPage = () => {
     onboardingMutation(formState);
   };
 
-   const handleRandomAvatar = () => {
-    const idx = Math.floor(Math.random() * 100) + 1; // 1-100 included
-    const randomAvatar = `https://avatar.iran.liara.run/public/${idx}.png`;
+   const handleImageUpload = (e) => {
+  const file = e.target.files[0];
 
-    setFormState({ ...formState, profilePic: randomAvatar });
-    toast.success("Random profile picture generated!");
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.readAsDataURL(file);
+
+  reader.onloadend = () => {
+    setFormState({
+      ...formState,
+      profilePicture: reader.result,
+    });
   };
+};
 
    return (
     <div className="min-h-screen bg-base-100 flex items-center justify-center p-4">
@@ -59,13 +68,13 @@ const OnboardingPage = () => {
             <div className="flex flex-col items-center justify-center space-y-4">
               {/* IMAGE PREVIEW */}
               <div className="size-32 rounded-full bg-base-300 overflow-hidden">
-                {formState.profilePic ? (
-                  <img
-                    src={formState.profilePic}
-                    alt="Profile Preview"
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
+                {formState.profilePicture ? (
+  <img
+    src={formState.profilePicture}
+    alt="Profile Preview"
+    className="w-full h-full object-cover"
+  />
+) : (
                   <div className="flex items-center justify-center h-full">
                     <CameraIcon className="size-12 text-base-content opacity-40" />
                   </div>
@@ -74,10 +83,17 @@ const OnboardingPage = () => {
 
               {/* Generate Random Avatar BTN */}
               <div className="flex items-center gap-2">
-                <button type="button" onClick={handleRandomAvatar} className="btn btn-accent">
-                  <ShuffleIcon className="size-4 mr-2" />
-                  Generate Random Avatar
-                </button>
+                <label className="btn btn-accent cursor-pointer">
+  <CameraIcon className="size-4 mr-2" />
+  Upload Profile Picture
+
+  <input
+    type="file"
+    accept="image/*"
+    className="hidden"
+    onChange={handleImageUpload}
+  />
+</label>
               </div>
             </div>
 
