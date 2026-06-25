@@ -107,6 +107,9 @@ STEAM_API_KEY=your_steam_api_key
 STEAM_API_SECRET=your_steam_api_secret
 JWT_SECRET_KEY=your_jwt_secret
 NODE_ENV=development
+CLOUDINARY_CLOUD_NAME=dfqywbpha
+CLOUDINARY_API_KEY=543746727563622
+CLOUDINARY_API_SECRET=qg9ltl7Gd1jcZAtgK4MT6YG9SBI
 ```
 
 Run backend server:
